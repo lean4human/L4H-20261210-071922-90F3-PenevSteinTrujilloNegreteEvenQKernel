@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071922-90F3-PenevSteinTrujilloNegreteEvenQKernel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $q\\ge 4$ be an even integer and $D$ a finite source-free bipartite digraph with an out-branching. Must $D$ have a $q$-kernel $Q$ with $|Q|\\le \\frac{|V(D)|}{q+1}+1$?\n\nA $q$-kernel is a set of vertices $Q\\subseteq V(D)$ with no arc of $D$ between its members. Every vertex of $D$ must be reachable from some vertex of $Q$ by a directed path of length at most $q$. Path length counts arcs, and paths of length zero are allowed.",
+          "title": "Small q-kernels for even q in bipartite digraphs with an out-branching",
+          "value": "The question asks whether the coefficient $1/(q+1)$ with additive constant $1$ continues to hold when the radius is even, under the same bipartiteness and out-branching hypotheses."
+        },
+        "zh": {
+          "statement": "设 $q\\ge 4$ 为偶数，$D$ 为含有生成外向树的有限无源二部有向图。问 $D$ 是否一定有一个 $q$-核 $Q$，使得 $|Q|\\le \\frac{|V(D)|}{q+1}+1$？\n\n$q$-核是一个独立顶点集 $Q\\subseteq V(D)$，即 $D$ 中没有弧连接 $Q$ 中的顶点，且 $D$ 的每个顶点都能从 $Q$ 中某个顶点沿一条长度至多为 $q$ 的有向路径到达。路径长度按弧数计，允许长度为零的路径。",
+          "title": "含生成外向树的二部有向图中偶数半径的 q-核上界",
+          "value": "此题检验半径改为偶数后，在二部性及生成外向树条件下，能否仍取系数 $1/(q+1)$ 和加法常数 $1$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Irena Penev",
+          "Maya Stein",
+          "Ana Trujillo-Negrete"
+        ],
+        "locator": "§1, p. 3, first paragraph after Theorem 1.6, “We do not know whether Theorem 1.6 also holds if q is even.” The theorem and the definition of out-branching are on p. 2. The definition of q-kernel is on p. 1 and the digraph conventions are in §2, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Penev, Stein, and Trujillo-Negrete proved the bound for odd q ≥ 3 in Theorem 1.6 and asked about even q immediately afterward. The fixed TrureTuring theorem refutes the even extension with a 29-vertex digraph whose 4-kernels have at least seven vertices while the proposed bound allows at most six.",
+        "revision": "bacb48ed2bb1eb0db5d8849fece3451f4ab8241a",
+        "sha256": "ab4cd71bc2a70d499a91d8c506a16dd294931fc662db4fa71194ada0ed1dbb3e"
+      },
+      "state": "preparing",
+      "target_digest": "830438e90d7d1fda725091caa08d72e3d774f94bab8270a8435aee686d890786"
+    }
+  }
 }
