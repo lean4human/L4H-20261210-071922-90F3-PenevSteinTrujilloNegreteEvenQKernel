@@ -24,6 +24,30 @@
           "value": "此题检验半径改为偶数后，在二部性及生成外向树条件下，能否仍取系数 $1/(q+1)$ 和加法常数 $1$。"
         }
       },
+      "review": {
+        "boundary_cases": "The first eligible radius is four. The length test permits both zero and q. The graph hypotheses require a root and an incoming arc at each vertex of the ambient graph. Opposite arcs are permitted.",
+        "correspondence": {
+          "conclusion": "There exists one independent vertex set reaching every vertex within q directed arcs and of size at most the graph order divided by q + 1 plus one.",
+          "correspondence": "The frozen positive proposition binds the radius and graph universally and chooses the kernel existentially. Multiplication by the positive q + 1 gives the exact Lean cardinality inequality.",
+          "definitions": "The definitions in Sections 1 and 2, and the out-arborescence convention recalled in Section 5, agree with the ordered arc relation, two-coloring, source-free condition, spanning arborescence, independent set and outward directed path predicates.",
+          "hypotheses": "For every even q at least four, consider each finite loopless bipartite digraph with positive in-degree at every vertex and a spanning out-arborescence. At most one arc is present in each ordered direction.",
+          "reviewer": "site-review-Pgs9ANAko32cavVZ0Zv0mw4HmPHV1LCax9opRXSGt94",
+          "scope": "This is the even extension of Theorem 1.6 with fixed additive constant one on the out-branching domain. The strongly connected even case of Question 1.4 has its own coordinates and permits an arbitrary additive constant depending on q.",
+          "source_statement": "Read the question immediately after Theorem 1.6 on page 3 together with the theorem on page 2. The question asks whether the same bound holds with even parity, retaining the lower threshold on q."
+        },
+        "dependencies": "The frozen Lean text uses Mathlib’s parity, directed graph, arborescence, quiver path and finite-cardinality definitions. The paper supplies the graph and kernel conventions. The separate solution cites the fixed TrureTuring refutation.",
+        "domains": "Natural radii satisfying Even q and 4 ≤ q represent the admissible integers. Fintype covers all finite vertex sets up to relabeling and Finset V represents each possible finite kernel.",
+        "evidence": {
+          "audit_sha256": "6ad589a9aca1069223a0c49f14c4fe1372fa5ab3828113dd483a397f0ea9bf00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88d894ada70b8f26e3c610bd2aaf753f2e51317c2be845d6a24232bad9872fb4"
+        },
+        "nonvacuity": "A directed two-cycle meets the graph assumptions. The registered upstream proof also uses an eligible 29-vertex graph at the endpoint q = 4, establishing a concrete violation of the bound.",
+        "preparer": "site-publication-bacb48ed2bb1eb0db5d8849fece3451f4ab8241a",
+        "reviewer": "site-review-Pgs9ANAko32cavVZ0Zv0mw4HmPHV1LCax9opRXSGt94",
+        "source_sha256": "ab4cd71bc2a70d499a91d8c506a16dd294931fc662db4fa71194ada0ed1dbb3e",
+        "target_digest": "830438e90d7d1fda725091caa08d72e3d774f94bab8270a8435aee686d890786"
+      },
       "source": {
         "authors": [
           "Irena Penev",
@@ -36,7 +60,7 @@
         "revision": "bacb48ed2bb1eb0db5d8849fece3451f4ab8241a",
         "sha256": "ab4cd71bc2a70d499a91d8c506a16dd294931fc662db4fa71194ada0ed1dbb3e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "830438e90d7d1fda725091caa08d72e3d774f94bab8270a8435aee686d890786"
     }
   }
