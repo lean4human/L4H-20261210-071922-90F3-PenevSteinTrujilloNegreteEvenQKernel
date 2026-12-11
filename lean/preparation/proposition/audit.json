@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound includes q = 4. Intersecting evenness with the inherited q ≥ 3 excludes q = 2.",
+      "clause": "even-radius",
+      "conclusion": "For each radius satisfying both hypotheses the target asserts the existence of a bounded kernel in every eligible graph.",
+      "definitions": "Even q gives the parity condition and 4 ≤ q is the paper question’s inherited numeric lower bound after restricting to even q.",
+      "dependencies": "The radius controls the length bound in PathWithin and the coefficient q + 1 in the size inequality.",
+      "hypotheses": "Theorem 1.6 uses integers q at least three. Replacing odd parity by even parity makes the first admissible radius four.",
+      "nonvacuity": "The endpoint q = 4 meets the parity and size hypotheses, and the fixed upstream theorem supplies an eligible graph there.",
+      "quantifiers": "The proposition binds every natural radius before quantifying over the eligible digraphs.",
+      "scope_and_credit": "The question following Theorem 1.6 belongs to Penev, Stein and Trujillo-Negrete. The archived reading keeps its lower threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty type has no possible arborescence root. In an eligible graph a single vertex would also violate looplessness or absence of sources.",
+      "clause": "finite-digraph",
+      "conclusion": "The chosen finset belongs to the same vertex type as the ambient graph and is bounded using that type’s cardinality.",
+      "definitions": "Fintype enumerates the vertex set. Digraph equips it with a propositional adjacency relation on ordered vertex pairs.",
+      "dependencies": "Finite graphs on any labeled vertex set can be transported through a finite enumeration to a type in the universe used by the target.",
+      "hypotheses": "Looplessness, bipartiteness, absence of sources and existence of an out-branching are imposed on each graph.",
+      "nonvacuity": "Finite types such as Fin 29 support graphs satisfying all four hypotheses, as documented in the fixed declaration.",
+      "quantifiers": "The theorem ranges over every finite vertex type and digraph at each admissible radius, before choosing a kernel.",
+      "scope_and_credit": "The finite digraph in the question inherits the source-free bipartite out-branching domain of the authors’ Theorem 1.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For distinct u and v a directed two-cycle is permitted. The condition excludes an arc from any vertex to itself.",
+      "clause": "arc-conventions",
+      "conclusion": "Independence forbids either direction within the kernel and reachability follows whichever directed arcs exist in G.",
+      "definitions": "A true adjacency proposition gives one arc in that direction. Its PLift gives a subsingleton arrow type in the quiver.",
+      "dependencies": "The Mathlib digraph and its associated quiver use the same ordered adjacency throughout the target.",
+      "hypotheses": "The target assumes Loopless G. Both ordered adjacencies between two distinct vertices may hold simultaneously.",
+      "nonvacuity": "The directed two-cycle is a loopless bipartite graph without sources and either directed edge gives an out-branching.",
+      "quantifiers": "Loopless excludes diagonal adjacency at every vertex. The relation supplies an independent proposition for each ordered pair.",
+      "scope_and_credit": "Section 2 on page 4 gives the authors’ conventions on loops, unique ordered arcs and opposite arcs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair carrying both directions imposes the same unequal-color condition twice and fits a bipartition.",
+      "clause": "bipartition",
+      "conclusion": "The existence of the kernel is conditional on such a coloring, with independence checked in the ambient graph.",
+      "definitions": "The paper’s underlying simple graph has an edge whenever either directed adjacency holds. Unequal colors are symmetric.",
+      "dependencies": "The two possible Bool values specify the two parts using Mathlib directed adjacency as the input relation.",
+      "hypotheses": "A proper two-coloring is required for the ambient digraph. Every arc of its spanning out-branching therefore also crosses the partition.",
+      "nonvacuity": "An even directed cycle has an alternating two-coloring and satisfies the other graph hypotheses.",
+      "quantifiers": "There is one two-coloring of all vertices that separates the endpoints of every directed arc.",
+      "scope_and_credit": "Section 2 on page 4 defines bipartiteness through the underlying simple graph of the digraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root may have in-degree zero in the out-branching while receiving an incoming arc in G.",
+      "clause": "source-free",
+      "conclusion": "The kernel conclusion is asserted for a graph whose vertices all have an incoming ambient arc.",
+      "definitions": "An incoming arc to v has ordered endpoints u and v. Its existence is equivalent to positive in-degree.",
+      "dependencies": "The predicate uses G.Adj u v and is invoked independently of the spanning-subgraph predicate.",
+      "hypotheses": "SourceFree applies to all vertices of G, including the root of any chosen out-branching.",
+      "nonvacuity": "The directed two-cycle provides one incoming arc at each vertex and has an out-branching.",
+      "quantifiers": "For each vertex separately there must exist a predecessor in the same ambient graph.",
+      "scope_and_credit": "Section 2 defines a source by zero in-degree and Theorem 1.6 explicitly assumes source-freeness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root is included among the vertices and its path to itself has length zero. Its incoming arcs in G may be omitted in the tree.",
+      "clause": "spanning-out-branching",
+      "conclusion": "Kernel independence and coverage are checked against G after assuming that G contains this spanning tree.",
+      "definitions": "A quiver arborescence has a root with a unique directed path to each vertex. T uses the same vertex type and T ≤ G includes its arcs in G.",
+      "dependencies": "The definition uses Mathlib Quiver.Arborescence on the ordered arcs of T, with inclusion checked separately.",
+      "hypotheses": "The graph hypothesis asks for one such outward tree and leaves G free to have additional arcs.",
+      "nonvacuity": "A directed cycle admits a spanning out-branching by cutting the arc entering the chosen root.",
+      "quantifiers": "There exists a spanning subdigraph on all of V with an arborescence structure for its own quiver.",
+      "scope_and_credit": "The paragraph before Theorem 1.6 defines an out-branching as a spanning out-arborescence, with the outward orientation recalled in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons are independent in a loopless graph. A vertex in Q may cover itself via a path of length zero.",
+      "clause": "independent-kernel",
+      "conclusion": "The same Q simultaneously satisfies independence, outward coverage and the size bound in the existential conclusion.",
+      "definitions": "A Finset V is a finite subset of the graph’s vertex type. Independent checks the absence of all internal arcs.",
+      "dependencies": "Independent checks G.Adj a b in the full graph, with both orderings included by the universal quantifier.",
+      "hypotheses": "Looplessness handles equal vertices. The graph can otherwise contain arcs in either direction between different vertices.",
+      "nonvacuity": "Either singleton in the directed two-cycle is an independent cover at each eligible radius.",
+      "quantifiers": "After the graph is fixed the target chooses one finite vertex set Q. For each ordered pair in Q adjacency is forbidden.",
+      "scope_and_credit": "The first paragraph of Section 1 gives independence as part of the authors’ definition of a q-kernel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case a = v is covered by the zero-length path. The condition also includes vertices outside Q.",
+      "clause": "outward-cover",
+      "conclusion": "Covering all vertices of G is one conjunct of the existence assertion along with independence and cardinality.",
+      "definitions": "PathWithin G q a v fixes the direction from the chosen kernel vertex a to the target vertex v.",
+      "dependencies": "Covers invokes PathWithin on the ambient quiver, which keeps the directions of G.Adj.",
+      "hypotheses": "The path is taken in G and its arcs need only belong to G, the digraph under the four graph hypotheses.",
+      "nonvacuity": "A singleton in a directed two-cycle reaches its own vertex with zero arcs and the other vertex with one arc.",
+      "quantifiers": "Each vertex v admits a possibly different starting vertex a selected from the same kernel Q.",
+      "scope_and_credit": "The first paragraph of Section 1 says that each vertex of D is reached from Q within the given radius.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial path has one vertex, hence Nodup, and length zero. Shortest directed routes can be taken vertex-simple.",
+      "clause": "path-length",
+      "conclusion": "A path of length exactly q qualifies. This witness realizes the directed reachability required of Q.",
+      "definitions": "Nodup imposes vertex simplicity. Quiver.Path.length counts arcs, agreeing with the paper’s definition of path length.",
+      "dependencies": "Mathlib Quiver.Path governs endpoints and length, and Quiver.Path.Vertices supplies the list checked for repeated vertices.",
+      "hypotheses": "The path runs in the quiver induced by G.Adj. Its natural length is bounded by the chosen q.",
+      "nonvacuity": "The trivial path and each single-arc path of a loopless graph qualify at any admitted radius.",
+      "quantifiers": "For the chosen starting and ending vertices the definition requires at least one directed path with the stated constraints.",
+      "scope_and_credit": "The paper gives the radius convention in Section 1 and the arc-count length definition in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the upper bound is allowed. The integral Lean form avoids rounding an intermediate quotient and keeps the additive constant one.",
+      "clause": "size-bound",
+      "conclusion": "The displayed upper bound is equivalent to (q + 1) times the kernel size at most the order plus q + 1.",
+      "definitions": "Q.card and Fintype.card V count the kernel vertices and all graph vertices, respectively.",
+      "dependencies": "Natural arithmetic in the target expresses the result of positive-denominator clearing and uses the same Q as the two graph predicates.",
+      "hypotheses": "For every admissible q the denominator q + 1 is a positive integer, so multiplying preserves the inequality.",
+      "nonvacuity": "At q = 4 and order 29 the bound permits six vertices. The fixed counterexample requires at least seven.",
+      "quantifiers": "One bounded independent cover is required for each admissible graph at each even radius in the specified range.",
+      "scope_and_credit": "The bound comes from Theorem 1.6 and its following question. The fixed TrureTuring result supplies the later full negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88d894ada70b8f26e3c610bd2aaf753f2e51317c2be845d6a24232bad9872fb4",
+  "repository": "lean4human/L4H-20261210-071922-90F3-PenevSteinTrujilloNegreteEvenQKernel",
+  "reviewer_operation": "site-review-Pgs9ANAko32cavVZ0Zv0mw4HmPHV1LCax9opRXSGt94",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page 3 even-radius question points to Theorem 1.6 on page 2. Read with the original definitions on pages 1, 2 and 4 and the outward-tree convention on page 8, the frozen README and Lean account for parity and the inherited endpoint, the finite digraph conventions, each graph hypothesis, the existence of one independent outward cover at radius q, and the complete upper bound with additive constant one. The English and Chinese publication text express the same mathematical obligation.",
+  "source_digest": "ab4cd71bc2a70d499a91d8c506a16dd294931fc662db4fa71194ada0ed1dbb3e",
+  "target_id": "proposition"
+}

@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q\\ge 4$ be an even integer",
+      "id": "even-radius",
+      "lean_fragment": "∀ (q : ℕ), Even q → 4 ≤ q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite source-free bipartite digraph with an out-branching",
+      "id": "finite-digraph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : Digraph V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The digraph has no loops and at most one arc in each ordered direction. Both $u\\to v$ and $v\\to u$ may occur.",
+      "id": "arc-conventions",
+      "lean_fragment": "⟨fun a b => PLift (G.Adj a b)⟩\n\nprivate def Loopless {V : Type u} (G : Digraph V) : Prop :=\n  ∀ v, ¬ G.Adj v v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its underlying undirected graph is bipartite.",
+      "id": "bipartition",
+      "lean_fragment": "∃ color : V → Bool, ∀ ⦃a b⦄, G.Adj a b → color a ≠ color b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every vertex has positive in-degree.",
+      "id": "source-free",
+      "lean_fragment": "∀ v, ∃ u, G.Adj u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An out-branching of $D$ is a spanning tree in $D$ with all arcs directed away from its root.",
+      "id": "spanning-out-branching",
+      "lean_fragment": "∃ T : Digraph V, T ≤ G ∧ Nonempty (@Quiver.Arborescence V (asQuiver T))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $q$-kernel is a set of vertices $Q\\subseteq V(D)$ with no arc of $D$ between its members.",
+      "id": "independent-kernel",
+      "lean_fragment": "∀ ⦃a b⦄, a ∈ Q → b ∈ Q → ¬ G.Adj a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every vertex of $D$ must be reachable from some vertex of $Q$ by a directed path of length at most $q$.",
+      "id": "outward-cover",
+      "lean_fragment": "∀ v, ∃ a ∈ Q, PathWithin G q a v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "by a directed path of length at most $q$. Path length counts arcs, and paths of length zero are allowed.",
+      "id": "path-length",
+      "lean_fragment": "letI := asQuiver G\n  ∃ p : Quiver.Path a b, p.vertices.Nodup ∧ p.length ≤ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $D$ have a $q$-kernel $Q$ with $|Q|\\le \\frac{|V(D)|}{q+1}+1$?",
+      "id": "size-bound",
+      "lean_fragment": "∃ Q : Finset V, Independent G Q ∧ Covers G q Q ∧\n      (q + 1) * Q.card ≤ Fintype.card V + (q + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bacb48ed2bb1eb0db5d8849fece3451f4ab8241a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the positive even-radius extension for all finite eligible digraphs. It preserves independence, outward reachability and the additive constant one via a denominator-cleared bound.",
+      "credit": "Irena Penev, Maya Stein and Ana Trujillo-Negrete proved the odd-radius case and asked the even-radius question in arXiv:2608.00825v1. The pinned TrureTuring result refutes the even extension with a radius-four example.",
+      "motivation": "Theorem 1.6 groups levels of a spanning out-arborescence by their depth modulo q + 1. For odd q each residue class lies in one side of the bipartition. The following paragraph asks whether its bound persists at even radii.",
+      "statement": "Let $q\\ge 4$ be an even integer and $D$ a finite source-free bipartite digraph with an out-branching. Must $D$ have a $q$-kernel $Q$ with $|Q|\\le \\frac{|V(D)|}{q+1}+1$?\n\nA $q$-kernel is a set of vertices $Q\\subseteq V(D)$ with no arc of $D$ between its members. Every vertex of $D$ must be reachable from some vertex of $Q$ by a directed path of length at most $q$. Path length counts arcs, and paths of length zero are allowed.",
+      "title": "Small q-kernels for even q in bipartite digraphs with an out-branching"
+    },
+    "zh": {
+      "contribution": "冻结命题把问题表述为适用于所有符合假设的有限有向图的正向断言，保留核的独立性、从核出发的可达性及加法常数 1，并用乘以正分母后的整式表达点数上界。",
+      "credit": "Irena Penev、Maya Stein 与 Ana Trujillo-Negrete 在 arXiv:2608.00825v1 证明奇数半径情形并提出偶数半径问题。固定的 TrureTuring 声明用半径为 4 的实例否证这项推广。",
+      "motivation": "定理 1.6 将生成外向树的深度按模 q + 1 分组。半径 q 为奇数时，每个同余类落在同一二部类。定理之后，作者询问半径改为偶数时该上界是否仍成立。",
+      "statement": "设 $q\\ge 4$ 为偶数，$D$ 为含有生成外向树的有限无源二部有向图。问 $D$ 是否一定有一个 $q$-核 $Q$，使得 $|Q|\\le \\frac{|V(D)|}{q+1}+1$？\n\n$q$-核是一个独立顶点集 $Q\\subseteq V(D)$，即 $D$ 中没有弧连接 $Q$ 中的顶点，且 $D$ 的每个顶点都能从 $Q$ 中某个顶点沿一条长度至多为 $q$ 的有向路径到达。路径长度按弧数计，允许长度为零的路径。",
+      "title": "含生成外向树的二部有向图中偶数半径的 q-核上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071922-90F3-PenevSteinTrujilloNegreteEvenQKernel",
+  "review_scope": {
+    "boundary_cases": "The first eligible radius is four. The length test permits both zero and q. The graph hypotheses require a root and an incoming arc at each vertex of the ambient graph. Opposite arcs are permitted.",
+    "correspondence": {
+      "conclusion": "There exists one independent vertex set reaching every vertex within q directed arcs and of size at most the graph order divided by q + 1 plus one.",
+      "correspondence": "The frozen positive proposition binds the radius and graph universally and chooses the kernel existentially. Multiplication by the positive q + 1 gives the exact Lean cardinality inequality.",
+      "definitions": "The definitions in Sections 1 and 2, and the out-arborescence convention recalled in Section 5, agree with the ordered arc relation, two-coloring, source-free condition, spanning arborescence, independent set and outward directed path predicates.",
+      "hypotheses": "For every even q at least four, consider each finite loopless bipartite digraph with positive in-degree at every vertex and a spanning out-arborescence. At most one arc is present in each ordered direction.",
+      "reviewer": "site-review-Pgs9ANAko32cavVZ0Zv0mw4HmPHV1LCax9opRXSGt94",
+      "scope": "This is the even extension of Theorem 1.6 with fixed additive constant one on the out-branching domain. The strongly connected even case of Question 1.4 has its own coordinates and permits an arbitrary additive constant depending on q.",
+      "source_statement": "Read the question immediately after Theorem 1.6 on page 3 together with the theorem on page 2. The question asks whether the same bound holds with even parity, retaining the lower threshold on q."
+    },
+    "dependencies": "The frozen Lean text uses Mathlib’s parity, directed graph, arborescence, quiver path and finite-cardinality definitions. The paper supplies the graph and kernel conventions. The separate solution cites the fixed TrureTuring refutation.",
+    "domains": "Natural radii satisfying Even q and 4 ≤ q represent the admissible integers. Fintype covers all finite vertex sets up to relabeling and Finset V represents each possible finite kernel.",
+    "nonvacuity": "A directed two-cycle meets the graph assumptions. The registered upstream proof also uses an eligible 29-vertex graph at the endpoint q = 4, establishing a concrete violation of the bound.",
+    "preparer": "site-publication-bacb48ed2bb1eb0db5d8849fece3451f4ab8241a",
+    "reviewer": "site-review-Pgs9ANAko32cavVZ0Zv0mw4HmPHV1LCax9opRXSGt94",
+    "source_sha256": "ab4cd71bc2a70d499a91d8c506a16dd294931fc662db4fa71194ada0ed1dbb3e",
+    "target_digest": "830438e90d7d1fda725091caa08d72e3d774f94bab8270a8435aee686d890786"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Irena Penev",
+      "Maya Stein",
+      "Ana Trujillo-Negrete"
+    ],
+    "locator": "§1, p. 3, first paragraph after Theorem 1.6, “We do not know whether Theorem 1.6 also holds if q is even.” The theorem and the definition of out-branching are on p. 2. The definition of q-kernel is on p. 1 and the digraph conventions are in §2, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Penev, Stein, and Trujillo-Negrete proved the bound for odd q ≥ 3 in Theorem 1.6 and asked about even q immediately afterward. The fixed TrureTuring theorem refutes the even extension with a 29-vertex digraph whose 4-kernels have at least seven vertices while the proposed bound allows at most six.",
+    "revision": "bacb48ed2bb1eb0db5d8849fece3451f4ab8241a",
+    "sha256": "ab4cd71bc2a70d499a91d8c506a16dd294931fc662db4fa71194ada0ed1dbb3e"
+  },
+  "source_digest": "ab4cd71bc2a70d499a91d8c506a16dd294931fc662db4fa71194ada0ed1dbb3e",
+  "sources": {
+    "README.md": {
+      "sha256": "ab4cd71bc2a70d499a91d8c506a16dd294931fc662db4fa71194ada0ed1dbb3e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Parity\nimport Mathlib.Combinatorics.Digraph.Basic\nimport Mathlib.Combinatorics.Quiver.Arborescence\nimport Mathlib.Combinatorics.Quiver.Path.Vertices\nimport Mathlib.Data.Fintype.Card\n\nuniverse u\n\nprivate abbrev asQuiver {V : Type u} (G : Digraph V) : Quiver.{0} V :=\n  ⟨fun a b => PLift (G.Adj a b)⟩\n\nprivate def Loopless {V : Type u} (G : Digraph V) : Prop :=\n  ∀ v, ¬ G.Adj v v\n\nprivate def Bipartite {V : Type u} (G : Digraph V) : Prop :=\n  ∃ color : V → Bool, ∀ ⦃a b⦄, G.Adj a b → color a ≠ color b\n\nprivate def SourceFree {V : Type u} (G : Digraph V) : Prop :=\n  ∀ v, ∃ u, G.Adj u v\n\nprivate def HasOutBranching {V : Type u} (G : Digraph V) : Prop :=\n  ∃ T : Digraph V, T ≤ G ∧ Nonempty (@Quiver.Arborescence V (asQuiver T))\n\nprivate def PathWithin {V : Type u} (G : Digraph V) (q : ℕ) (a b : V) : Prop :=\n  letI := asQuiver G\n  ∃ p : Quiver.Path a b, p.vertices.Nodup ∧ p.length ≤ q\n\nprivate def Independent {V : Type u} (G : Digraph V) (Q : Finset V) : Prop :=\n  ∀ ⦃a b⦄, a ∈ Q → b ∈ Q → ¬ G.Adj a b\n\nprivate def Covers {V : Type u} (G : Digraph V) (q : ℕ) (Q : Finset V) : Prop :=\n  ∀ v, ∃ a ∈ Q, PathWithin G q a v\n\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℕ), Even q → 4 ≤ q →\n  ∀ (V : Type) [Fintype V] (G : Digraph V),\n    Loopless G → Bipartite G → SourceFree G → HasOutBranching G →\n    ∃ Q : Finset V, Independent G Q ∧ Covers G q Q ∧\n      (q + 1) * Q.card ≤ Fintype.card V + (q + 1)\n",
+    "state": "preparing",
+    "target_digest": "830438e90d7d1fda725091caa08d72e3d774f94bab8270a8435aee686d890786"
+  },
+  "target_id": "proposition"
+}
